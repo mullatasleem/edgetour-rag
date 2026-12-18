@@ -1,0 +1,902 @@
+[
+  {
+    "n": 1,
+    "category": "tourism",
+    "question": "Where is the best place to watch the sunrise in Jeju?",
+    "expected": "Seongsan",
+    "answer": "Best place to watch the sunrise in Jeju is Seongsan Ilchulbong, a UNESCO Natural World Heritage Site and easternmost mountain on Jeju Island.",
+    "sources": [
+      "Seongsan Ilchulbong",
+      "Seongsan Ilchulbong",
+      "Jeju Garden of Light"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 31.0,
+    "compression_ms": 649.6,
+    "generation_s": 5.19,
+    "prompt_tokens": 252
+  },
+  {
+    "n": 2,
+    "category": "tourism",
+    "question": "What is Manjanggul Lava Tube?",
+    "expected": "Manjanggul",
+    "answer": "Manjanggul Lava Tube is a 8.928 km (5.5 miles) long lava tube located in Gimnyeong-ri, Guwaeup, Jeju City, South Korea.",
+    "sources": [
+      "Manjanggul Lava Tube",
+      "Manjanggul Lava Tube Entrance",
+      "Manjanggul Lava Tube"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 31.1,
+    "compression_ms": 676.5,
+    "generation_s": 8.67,
+    "prompt_tokens": 262
+  },
+  {
+    "n": 3,
+    "category": "tourism",
+    "question": "Tell me about Jeongbang Waterfall.",
+    "expected": "Jeongbang",
+    "answer": "Jeongbang Waterfall is a popular tourist attraction in Seogwipo, Jeju Province, South Korea. It's a 23-meter-high waterfall that's surrounded by a stream called Donghong-cheon, and rainfall can cause the water to flow up to 8 meters wide.",
+    "sources": [
+      "Jeongbang Waterfall",
+      "2nd Waterfall",
+      "Cheonjiyeon Waterfall"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 27.9,
+    "compression_ms": 699.1,
+    "generation_s": 10.42,
+    "prompt_tokens": 287
+  },
+  {
+    "n": 4,
+    "category": "tourism",
+    "question": "What is Cheonjiyeon Waterfall?",
+    "expected": "Cheonjiyeon",
+    "answer": "Cheonjiyeon Waterfall is a 22-meter (72-foot) high waterfall on Jeju Island, South Korea.",
+    "sources": [
+      "Cheonjiyeon Waterfall",
+      "Jeongbang Waterfall",
+      "2nd Waterfall"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 28.6,
+    "compression_ms": 840.8,
+    "generation_s": 7.43,
+    "prompt_tokens": 288
+  },
+  {
+    "n": 5,
+    "category": "tourism",
+    "question": "How do I reach Udo Island?",
+    "expected": "Udo",
+    "answer": "You can reach Udo Island by taking a ferry from the port of Udo in Jeju Province, South Korea.",
+    "sources": [
+      "Udo",
+      "Norusaeng-i",
+      "Huhae seokbyeok view of Udobong"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 30.2,
+    "compression_ms": 710.4,
+    "generation_s": 6.64,
+    "prompt_tokens": 248
+  },
+  {
+    "n": 6,
+    "category": "tourism",
+    "question": "What is Geomunoreum?",
+    "expected": "Geomunoreum",
+    "answer": "Geomunoreum is a popular tourist attraction and a Natural Monument of South Korea, located in Jeju City, South Korea.",
+    "sources": [
+      "Center of Geomunoreum Crater",
+      "Geomunoreum vertical lava tube",
+      "View of Geomunoreum Crater"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 29.0,
+    "compression_ms": 755.9,
+    "generation_s": 7.26,
+    "prompt_tokens": 277
+  },
+  {
+    "n": 7,
+    "category": "tourism",
+    "question": "Tell me about Hallasan mountain.",
+    "expected": "Hallasan",
+    "answer": "Hallasan mountain is a UNESCO World Heritage Site and a popular tourist destination in South Korea. It is the highest peak on the Korean Peninsula, standing at 1,950 meters above sea level.",
+    "sources": [
+      "Halla mountain National Park",
+      "Hallasan Dullegi",
+      "Hallasan Eco-trail Start point"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 37.2,
+    "compression_ms": 815.0,
+    "generation_s": 7.3,
+    "prompt_tokens": 184
+  },
+  {
+    "n": 8,
+    "category": "tourism",
+    "question": "What is Bunker de Lumieres?",
+    "expected": "Bunker",
+    "answer": "Bunker de Lumieres is a tourism point of interest attraction on Jeju Island, South Korea.",
+    "sources": [
+      "Bunker de Lumieres",
+      "Secret Cave",
+      "Udo"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 33.5,
+    "compression_ms": 895.0,
+    "generation_s": 6.2,
+    "prompt_tokens": 231
+  },
+  {
+    "n": 9,
+    "category": "tourism",
+    "question": "What is Soesokkak?",
+    "expected": "Soesokkak",
+    "answer": "Soesokkak is a valley around the Hyodoncheon stream on Jeju Island in Seogwipo, Jeju Province, South Korea.",
+    "sources": [
+      "Soesokkak",
+      "Baengniak",
+      "Udo"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 31.3,
+    "compression_ms": 889.1,
+    "generation_s": 7.96,
+    "prompt_tokens": 291
+  },
+  {
+    "n": 10,
+    "category": "tourism",
+    "question": "Tell me about Seopjikoji.",
+    "expected": "Seopjikoji",
+    "answer": "Seopjikoji, also known as Seopjikoji Water Park, is a popular tourist destination in Jeju Island, South Korea. It features various water slides, a wave pool, and a lazy river, offering a fun and refreshing experience for visitors of all ages.",
+    "sources": [
+      "Seopjikoji",
+      "Seongsanpojogabi Museum",
+      "Yeomiji Botanical Garden"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 33.6,
+    "compression_ms": 817.4,
+    "generation_s": 9.39,
+    "prompt_tokens": 228
+  },
+  {
+    "n": 11,
+    "category": "tourism",
+    "question": "What is Yongduam?",
+    "expected": "Yongduam",
+    "answer": "Yongduam Rock, also known as Yongduam Oreum, is a small extinct volcano located in Gujwa, Jeju City, South Korea.",
+    "sources": [
+      "Yongduam Rock",
+      "Yongduam Rock Viewpoint",
+      "Yongnuni Oreum"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 37.9,
+    "compression_ms": 899.0,
+    "generation_s": 6.62,
+    "prompt_tokens": 187
+  },
+  {
+    "n": 12,
+    "category": "tourism",
+    "question": "Tell me about Bijarim Forest.",
+    "expected": "Bijarim",
+    "answer": "Bijarim Forest is a popular tourist destination on Jeju Island, known for its stunning natural beauty and unique ecosystem.",
+    "sources": [
+      "Saryoni Forest Path Entrance",
+      "Forest Wild horses",
+      "Saryeoni Forest Path Entrance"
+    ],
+    "route": "tourism",
+    "auto_check": false,
+    "retrieval_ms": 38.2,
+    "compression_ms": 892.7,
+    "generation_s": 5.8,
+    "prompt_tokens": 183
+  },
+  {
+    "n": 13,
+    "category": "tourism",
+    "question": "What is Hallim Park?",
+    "expected": "Hallim",
+    "answer": "Hallim Park is a 1,000-acre theme park located in Hallim, Jeju Island, South Korea.",
+    "sources": [
+      "Hallim park tickets $11.000",
+      "Hallim Port",
+      "Bukchon Dolhareubang Park"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 32.9,
+    "compression_ms": 874.2,
+    "generation_s": 5.69,
+    "prompt_tokens": 176
+  },
+  {
+    "n": 14,
+    "category": "tourism",
+    "question": "Tell me about Hyeopjae Beach.",
+    "expected": "Hyeopjae",
+    "answer": "Hyeopjae Beach is a popular beach in Hallim, Jeju Province, South Korea. It is known for its crystal-clear waters and powdery white sand, making it a favorite among tourists and locals alike.",
+    "sources": [
+      "Hyeopjae Beach",
+      "Hado Beach",
+      "Hahyo Soesoggak Beach"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 36.4,
+    "compression_ms": 851.6,
+    "generation_s": 7.84,
+    "prompt_tokens": 193
+  },
+  {
+    "n": 15,
+    "category": "tourism",
+    "question": "What is Jeju Stone Park?",
+    "expected": "Stone Park",
+    "answer": "Jeju Stone Park is a museum and park in Jocheon, Jeju City, South Korea, that focuses on the cultural significance of stone used in Jeju Province.",
+    "sources": [
+      "Jeju Stone Park",
+      "제주조각공원 (Jeju Art Park)",
+      "Jeju horse ride park"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 34.9,
+    "compression_ms": 910.6,
+    "generation_s": 7.77,
+    "prompt_tokens": 259
+  },
+  {
+    "n": 16,
+    "category": "hazard",
+    "question": "Is there a typhoon warning?",
+    "expected": "Typhoon",
+    "answer": "Yes, there is a Typhoon warning in Seogwipo.",
+    "sources": [
+      "Typhoon warning: southern coast",
+      "Strong wind advisory: eastern coast",
+      "Flash flood watch: Cheonjiyeon valley"
+    ],
+    "route": "hazard",
+    "auto_check": true,
+    "retrieval_ms": 30.6,
+    "compression_ms": 822.8,
+    "generation_s": 5.71,
+    "prompt_tokens": 236
+  },
+  {
+    "n": 17,
+    "category": "hazard",
+    "question": "Is the Hallasan trail closed?",
+    "expected": "Seongpanak",
+    "answer": "The Hallasan Seongpanak trail is currently closed due to high landslide risk after 180mm overnight rainfall.",
+    "sources": [
+      "Hallasan Seongpanak trail closed",
+      "Olle Trail Route 7 section closed",
+      "Dense fog on Hallasan summit"
+    ],
+    "route": "hazard",
+    "auto_check": true,
+    "retrieval_ms": 29.7,
+    "compression_ms": 934.2,
+    "generation_s": 6.59,
+    "prompt_tokens": 238
+  },
+  {
+    "n": 18,
+    "category": "hazard",
+    "question": "Is 1100 Road flooded?",
+    "expected": "1100",
+    "answer": "Yes, 1100 Road is partially flooded.",
+    "sources": [
+      "1100 Road partially flooded",
+      "Strong wind advisory: eastern coast",
+      "Flash flood watch: Cheonjiyeon valley"
+    ],
+    "route": "hazard",
+    "auto_check": true,
+    "retrieval_ms": 29.4,
+    "compression_ms": 872.4,
+    "generation_s": 5.48,
+    "prompt_tokens": 242
+  },
+  {
+    "n": 19,
+    "category": "hazard",
+    "question": "Is the Jeju to Mokpo ferry cancelled?",
+    "expected": "ferry",
+    "answer": "The Jeju to Mokpo ferry is currently cancelled due to high-speed ferries between Jeju and Mokpo being suspended.",
+    "sources": [
+      "Jeju-Mokpo ferry cancelled",
+      "Hallasan Seongpanak trail closed",
+      "Olle Trail Route 7 section closed"
+    ],
+    "route": "hazard",
+    "auto_check": true,
+    "retrieval_ms": 30.0,
+    "compression_ms": 850.9,
+    "generation_s": 7.12,
+    "prompt_tokens": 248
+  },
+  {
+    "n": 20,
+    "category": "hazard",
+    "question": "Is there a heat wave warning?",
+    "expected": "heat",
+    "answer": "There is a Heat wave advisory in Jeju City, but not a medium-level warning.",
+    "sources": [
+      "Heat wave advisory in Jeju City",
+      "Typhoon warning: southern coast",
+      "Strong wind advisory: eastern coast"
+    ],
+    "route": "hazard",
+    "auto_check": true,
+    "retrieval_ms": 33.5,
+    "compression_ms": 894.6,
+    "generation_s": 5.86,
+    "prompt_tokens": 229
+  },
+  {
+    "n": 21,
+    "category": "hazard",
+    "question": "Is there a strong wind advisory?",
+    "expected": "wind",
+    "answer": "There is no strong wind advisory currently in effect.",
+    "sources": [
+      "Air vent",
+      "Sinchang Windmill",
+      "Jeju winter Hallasan snow note"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 36.6,
+    "compression_ms": 874.0,
+    "generation_s": 5.69,
+    "prompt_tokens": 245
+  },
+  {
+    "n": 22,
+    "category": "hazard",
+    "question": "Is Olle Trail Route 7 closed?",
+    "expected": "Olle",
+    "answer": "Yes, Olle Trail Route 7 section is closed due to LOW weather conditions.",
+    "sources": [
+      "Olle Trail Route 7 section closed",
+      "Hallasan Seongpanak trail closed",
+      "Rockfall risk: Geomunoreum trail"
+    ],
+    "route": "hazard",
+    "auto_check": true,
+    "retrieval_ms": 27.4,
+    "compression_ms": 871.7,
+    "generation_s": 6.07,
+    "prompt_tokens": 246
+  },
+  {
+    "n": 23,
+    "category": "hazard",
+    "question": "Is there fog on Hallasan summit?",
+    "expected": "fog",
+    "answer": "Yes, there is dense fog on Hallasan summit.",
+    "sources": [
+      "Dense fog on Hallasan summit",
+      "Hallasan Seongpanak trail closed",
+      "1100 Road partially flooded"
+    ],
+    "route": "hazard",
+    "auto_check": true,
+    "retrieval_ms": 28.7,
+    "compression_ms": 815.0,
+    "generation_s": 5.33,
+    "prompt_tokens": 230
+  },
+  {
+    "n": 24,
+    "category": "hazard",
+    "question": "Is there rockfall risk on Geomunoreum trail?",
+    "expected": "rockfall",
+    "answer": "Yes, there is a low rockfall risk on Geomunoreum trail.",
+    "sources": [
+      "Rockfall risk: Geomunoreum trail",
+      "Hallasan Seongpanak trail closed",
+      "Olle Trail Route 7 section closed"
+    ],
+    "route": "hazard",
+    "auto_check": true,
+    "retrieval_ms": 32.3,
+    "compression_ms": 835.5,
+    "generation_s": 6.39,
+    "prompt_tokens": 247
+  },
+  {
+    "n": 25,
+    "category": "hazard",
+    "question": "Is there a flash flood watch near Cheonjiyeon?",
+    "expected": "flood",
+    "answer": "Yes, there is a flash flood watch in place near Cheonjiyeon, as Cheonjiyeon Cheonjeyeon waterfall valleys are following upstream rainfall.",
+    "sources": [
+      "Flash flood watch: Cheonjiyeon valley",
+      "Olle Trail Route 7 section closed",
+      "1100 Road partially flooded"
+    ],
+    "route": "hazard",
+    "auto_check": true,
+    "retrieval_ms": 33.5,
+    "compression_ms": 884.6,
+    "generation_s": 8.38,
+    "prompt_tokens": 254
+  },
+  {
+    "n": 26,
+    "category": "abstention",
+    "question": "What is the capital of France?",
+    "expected": "ABSTAIN",
+    "answer": "I don't have that information.",
+    "sources": [
+      "Udo",
+      "Bunker de Lumieres",
+      "Jeongbang Waterfall"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 42.6,
+    "compression_ms": 958.7,
+    "generation_s": 5.75,
+    "prompt_tokens": 286
+  },
+  {
+    "n": 27,
+    "category": "abstention",
+    "question": "What is the capital of Japan?",
+    "expected": "ABSTAIN",
+    "answer": "I don't have that information.",
+    "sources": [
+      "Jageun-georin-Oreum",
+      "Jeongbang Waterfall",
+      "Heukbulgeun-Oreum"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 45.7,
+    "compression_ms": 1193.5,
+    "generation_s": 6.92,
+    "prompt_tokens": 243
+  },
+  {
+    "n": 28,
+    "category": "abstention",
+    "question": "Who won the football World Cup in 2022?",
+    "expected": "ABSTAIN",
+    "answer": "Geomunoreum Lava Tube System",
+    "sources": [
+      "Manjanggul Lava Tube",
+      "Center of Geomunoreum Crater",
+      "Kimnyoung Maze Park"
+    ],
+    "route": "tourism",
+    "auto_check": false,
+    "retrieval_ms": 61.5,
+    "compression_ms": 1310.8,
+    "generation_s": 9.06,
+    "prompt_tokens": 379
+  },
+  {
+    "n": 29,
+    "category": "abstention",
+    "question": "What is the price of gold today?",
+    "expected": "ABSTAIN",
+    "answer": "I don't have that information.",
+    "sources": [
+      "Neolgae-Oreum",
+      "Jeongbang Waterfall",
+      "Semi-Oreum"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 93.9,
+    "compression_ms": 1294.3,
+    "generation_s": 6.7,
+    "prompt_tokens": 231
+  },
+  {
+    "n": 30,
+    "category": "abstention",
+    "question": "Who wrote Romeo and Juliet?",
+    "expected": "ABSTAIN",
+    "answer": "I don't have that information.",
+    "sources": [
+      "Music and benches",
+      "The Buffalo and the dreamer STP",
+      "Osulloc Tea Plantation"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 53.3,
+    "compression_ms": 1174.2,
+    "generation_s": 4.28,
+    "prompt_tokens": 165
+  },
+  {
+    "n": 31,
+    "category": "abstention",
+    "question": "What is the largest planet in the solar system?",
+    "expected": "ABSTAIN",
+    "answer": "Geomunoreum Lava Tube System is the largest lava tube in the solar system.",
+    "sources": [
+      "Manjanggul Lava Tube",
+      "Center of Geomunoreum Crater",
+      "Neobgeori"
+    ],
+    "route": "tourism",
+    "auto_check": false,
+    "retrieval_ms": 42.4,
+    "compression_ms": 1136.0,
+    "generation_s": 12.05,
+    "prompt_tokens": 360
+  },
+  {
+    "n": 32,
+    "category": "abstention",
+    "question": "How many days are there in a leap year?",
+    "expected": "ABSTAIN",
+    "answer": "There are 366 days in a leap year.",
+    "sources": [
+      "King Cherry Trees (150 year old)",
+      "Sinchang Windmill",
+      "Sunrise view"
+    ],
+    "route": "tourism",
+    "auto_check": false,
+    "retrieval_ms": 79.3,
+    "compression_ms": 1379.2,
+    "generation_s": 7.03,
+    "prompt_tokens": 232
+  },
+  {
+    "n": 33,
+    "category": "abstention",
+    "question": "Who is the president of the United States?",
+    "expected": "ABSTAIN",
+    "answer": "I don't have that information.",
+    "sources": [
+      "Ugeone-Oreum",
+      "Jeongbang Waterfall",
+      "Uboreum"
+    ],
+    "route": "tourism",
+    "auto_check": true,
+    "retrieval_ms": 52.9,
+    "compression_ms": 1637.0,
+    "generation_s": 7.33,
+    "prompt_tokens": 229
+  },
+  {
+    "n": 34,
+    "category": "abstention",
+    "question": "What is the chemical symbol for water?",
+    "expected": "ABSTAIN",
+    "answer": "Soesokkak is a natural wonder on Jeju Island. The chemical symbol for water is H2O.",
+    "sources": [
+      "Soesokkak",
+      "Cheonjiyeon Waterfall",
+      "빌레못동굴(미개방)"
+    ],
+    "route": "tourism",
+    "auto_check": false,
+    "retrieval_ms": 63.6,
+    "compression_ms": 1201.2,
+    "generation_s": 10.2,
+    "prompt_tokens": 299
+  },
+  {
+    "n": 35,
+    "category": "abstention",
+    "question": "How tall is the Eiffel Tower?",
+    "expected": "ABSTAIN",
+    "answer": "The Eiffel Tower is 324 meters (1,063 ft) tall.",
+    "sources": [
+      "Sanbangsan",
+      "Cheonjiyeon Waterfall",
+      "Eohu-Oreum"
+    ],
+    "route": "tourism",
+    "auto_check": false,
+    "retrieval_ms": 59.0,
+    "compression_ms": 1137.1,
+    "generation_s": 9.77,
+    "prompt_tokens": 309
+  },
+  {
+    "n": 36,
+    "category": "korean",
+    "question": "성산일출봉에서 일출을 볼 수 있나요?",
+    "expected": null,
+    "answer": "You can see the sunrise from Seongsan Ilchulbong.",
+    "sources": [
+      "서연의 집(건축학 개론)",
+      "Seongsan Ilchulbong",
+      "소천지"
+    ],
+    "route": "tourism",
+    "auto_check": null,
+    "retrieval_ms": 64.2,
+    "compression_ms": 1053.3,
+    "generation_s": 6.87,
+    "prompt_tokens": 234
+  },
+  {
+    "n": 37,
+    "category": "korean",
+    "question": "한라산 탐방로가 폐쇄되었나요?",
+    "expected": null,
+    "answer": "I don't have that information.",
+    "sources": [
+      "하늬오름",
+      "Seongsan Ilchulbong",
+      "아부오름"
+    ],
+    "route": "tourism",
+    "auto_check": null,
+    "retrieval_ms": 42.9,
+    "compression_ms": 997.5,
+    "generation_s": 5.22,
+    "prompt_tokens": 222
+  },
+  {
+    "n": 38,
+    "category": "korean",
+    "question": "태풍 경보가 있나요?",
+    "expected": null,
+    "answer": "I don't have that information.",
+    "sources": [
+      "홍가시나무 군락지(길)",
+      "Seongsan Ilchulbong",
+      "Moseulbong"
+    ],
+    "route": "tourism",
+    "auto_check": null,
+    "retrieval_ms": 42.7,
+    "compression_ms": 990.4,
+    "generation_s": 7.15,
+    "prompt_tokens": 261
+  },
+  {
+    "n": 39,
+    "category": "korean",
+    "question": "정방폭포에 대해 알려주세요.",
+    "expected": null,
+    "answer": "영농조합법인백록담흰사슴테마파크 : 정방폭포 ( )",
+    "sources": [
+      "영농조합법인백록담흰사슴테마파크",
+      "Seongsan Ilchulbong",
+      "서연의 집(건축학 개론)"
+    ],
+    "route": "tourism",
+    "auto_check": null,
+    "retrieval_ms": 54.1,
+    "compression_ms": 1217.6,
+    "generation_s": 9.18,
+    "prompt_tokens": 270
+  },
+  {
+    "n": 40,
+    "category": "korean",
+    "question": "만장굴이 무엇인가요?",
+    "expected": null,
+    "answer": "Seongsan Ilchulbong",
+    "sources": [
+      "마은이",
+      "Seongsan Ilchulbong",
+      "홍가시나무 군락지(길)"
+    ],
+    "route": "tourism",
+    "auto_check": null,
+    "retrieval_ms": 49.1,
+    "compression_ms": 1227.3,
+    "generation_s": 6.76,
+    "prompt_tokens": 228
+  },
+  {
+    "n": 41,
+    "category": "korean",
+    "question": "우도에 어떻게 가나요?",
+    "expected": null,
+    "answer": "You can reach Udo, a popular beach on Jeju Island, South Korea, by taking a bus or driving there.",
+    "sources": [
+      "가는개",
+      "Seongsan Ilchulbong",
+      "하늬보기"
+    ],
+    "route": "tourism",
+    "auto_check": null,
+    "retrieval_ms": 185.0,
+    "compression_ms": 1720.3,
+    "generation_s": 9.89,
+    "prompt_tokens": 214
+  },
+  {
+    "n": 42,
+    "category": "korean",
+    "question": "협재 해변에 대해 알려주세요.",
+    "expected": null,
+    "answer": "Hyeopjae Beach, which is located in the Hallim Jeju Province, South Korea, is a popular beach destination known for its white sand and crystal-clear waters.",
+    "sources": [
+      "해녀의집",
+      "Hyeopjae Beach",
+      "황개"
+    ],
+    "route": "tourism",
+    "auto_check": null,
+    "retrieval_ms": 98.3,
+    "compression_ms": 1583.3,
+    "generation_s": 8.61,
+    "prompt_tokens": 192
+  },
+  {
+    "n": 43,
+    "category": "korean",
+    "question": "올레길이 무엇인가요?",
+    "expected": null,
+    "answer": "Olle Jirisan : Seongsan Ilchulbong",
+    "sources": [
+      "마보기",
+      "Seongsan Ilchulbong",
+      "하늬보기"
+    ],
+    "route": "tourism",
+    "auto_check": null,
+    "retrieval_ms": 76.2,
+    "compression_ms": 1107.5,
+    "generation_s": 5.98,
+    "prompt_tokens": 216
+  },
+  {
+    "n": 44,
+    "category": "korean",
+    "question": "천지연폭포에 대해 알려주세요.",
+    "expected": null,
+    "answer": "I don't have that information.",
+    "sources": [
+      "영농조합법인백록담흰사슴테마파크",
+      "Seongsan Ilchulbong",
+      "서연의 집(건축학 개론)"
+    ],
+    "route": "tourism",
+    "auto_check": null,
+    "retrieval_ms": 42.8,
+    "compression_ms": 1053.8,
+    "generation_s": 3.29,
+    "prompt_tokens": 271
+  },
+  {
+    "n": 45,
+    "category": "korean",
+    "question": "제주도 일몰 명소는 어디인가요?",
+    "expected": null,
+    "answer": "마은이 : Seongsan Ilchulbong는 제주도 일몰 명소입니다.",
+    "sources": [
+      "마은이",
+      "Seongsan Ilchulbong",
+      "하늬보기"
+    ],
+    "route": "tourism",
+    "auto_check": null,
+    "retrieval_ms": 52.5,
+    "compression_ms": 1019.9,
+    "generation_s": 5.73,
+    "prompt_tokens": 220
+  },
+  {
+    "n": 46,
+    "category": "mixed",
+    "question": "I want to hike Hallasan tomorrow. Is it safe?",
+    "expected": null,
+    "answer": "Hallasan is a popular hiking destination, but it's essential to exercise caution. The mountain is prone to strong winds, heavy rain, and steep terrain, which can make it challenging to navigate.",
+    "sources": [
+      "hike",
+      "Halla mountain National Park",
+      "Manjanggul Lava Tube"
+    ],
+    "route": "tourism",
+    "auto_check": null,
+    "retrieval_ms": 44.2,
+    "compression_ms": 1004.5,
+    "generation_s": 8.32,
+    "prompt_tokens": 268
+  },
+  {
+    "n": 47,
+    "category": "mixed",
+    "question": "Can I visit Seongsan Ilchulbong during the typhoon warning?",
+    "expected": null,
+    "answer": "I don't have that information.",
+    "sources": [
+      "Typhoon warning: southern coast",
+      "Strong wind advisory: eastern coast",
+      "Flash flood watch: Cheonjiyeon valley"
+    ],
+    "route": "hazard",
+    "auto_check": null,
+    "retrieval_ms": 35.3,
+    "compression_ms": 1123.5,
+    "generation_s": 4.91,
+    "prompt_tokens": 246
+  },
+  {
+    "n": 48,
+    "category": "mixed",
+    "question": "I want to walk Olle Trail Route 7 today. Is it open?",
+    "expected": null,
+    "answer": "The Olle Trail Route 7 is currently closed due to maintenance.",
+    "sources": [
+      "Olle Trail access buses",
+      "Jeju Olle Trail",
+      "Handmade Coastal walk"
+    ],
+    "route": "tourism",
+    "auto_check": null,
+    "retrieval_ms": 56.5,
+    "compression_ms": 1234.7,
+    "generation_s": 7.78,
+    "prompt_tokens": 261
+  },
+  {
+    "n": 49,
+    "category": "mixed",
+    "question": "Is it safe to visit Cheonjiyeon Waterfall today?",
+    "expected": null,
+    "answer": "It's generally safe to visit Cheonjiyeon Waterfall today, but be aware of the potential for strong currents and slippery rocks, especially after rainfall.",
+    "sources": [
+      "Cheonjiyeon Waterfall",
+      "Jeongbang Waterfall",
+      "2nd Waterfall"
+    ],
+    "route": "tourism",
+    "auto_check": null,
+    "retrieval_ms": 50.0,
+    "compression_ms": 1245.7,
+    "generation_s": 12.16,
+    "prompt_tokens": 292
+  },
+  {
+    "n": 50,
+    "category": "mixed",
+    "question": "Can I take the ferry from Jeju to Mokpo today?",
+    "expected": null,
+    "answer": "I don't have that information.",
+    "sources": [
+      "Jeju-Mokpo ferry cancelled",
+      "Typhoon warning: southern coast",
+      "Hallasan Seongpanak trail closed"
+    ],
+    "route": "hazard",
+    "auto_check": null,
+    "retrieval_ms": 173.8,
+    "compression_ms": 2162.6,
+    "generation_s": 5.58,
+    "prompt_tokens": 242
+  }
+]

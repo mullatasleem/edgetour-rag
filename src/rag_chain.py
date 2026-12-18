@@ -16,9 +16,10 @@ OLLAMA_CHAT_URL = "http://localhost:11434/api/chat"
 MODEL = "llama3.2:1b"
 
 HAZARD_KEYWORDS = [
-    "typhoon", "warning", "alert", "closed", "closure", "ferry",
-    "cancelled", "canceled", "flood", "storm", "heat wave", "fog",
-    "rockfall", "erosion", "danger", "hazard",
+    "typhoon", "warning", "alert", "advisory", "closed", "closure",
+    "ferry", "cancelled", "canceled", "flood", "storm", "heat wave",
+    "fog", "rockfall", "erosion", "danger", "hazard", "safe", "safety",
+    "태풍", "경보", "폐쇄", "홍수", "안개", "폭염", "강풍", "낙석", "결항",
 ]
 
 SYSTEM_PROMPT = """You are EdgeTour, a Jeju Island assistant. Answer the question using only the context the user provides. If the context mentions the topic of the question, answer in one or two short sentences and name the place or alert. Only if the context is about completely different topics, say exactly: I don't have that information. Never repeat the context back."""
