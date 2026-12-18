@@ -88,7 +88,7 @@ Quantization comparison, same retrieval and compression, only the model changes.
 
 Finding: 4-bit is about 38% smaller and faster, and factual Jeju answers stayed grounded in these tests, but abstention reliability dropped from 6/10 to 3/10, with garbled outputs appearing only at 4-bit. Abstention is imperfect at both settings; 8-bit failures mostly answered general knowledge correctly from memory. For safety-critical answers, this project ships the 8-bit model and reports the trade-off as measured. Scripts: src/compare\_quantization.py and src/test\_abstention.py.
 
-
+Two more measured checks. Abstention scored 6/10 at both temperature 0.2 and temperature 0, failing on the same questions, so the failures are systematic, not sampling luck (src/test_temperature.py). Memory footprint: about 1.4 GB RAM for the Python side (embeddings, index, compression) plus 1.5 GB for the loaded Ollama model, 100% CPU, no GPU (src/measure_memory.py).
 
 \## Setup
 
