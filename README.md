@@ -72,6 +72,24 @@ Compression itself takes about 0.8 s per query and shrinks the context from abou
 
 
 
+
+
+Quantization comparison, same retrieval and compression, only the model changes. Speed from the 4 demo questions; abstention from 10 out-of-scope questions:
+
+| Model | Size | Median time to first token | Median total | Clean abstentions |
+
+|---|---|---|---|---|
+
+| Llama 3.2 1B Q8\_0 (8-bit) | 1.3 GB | 5.33 s | 6.46 s | 6/10 |
+
+| Llama 3.2 1B Q4\_K\_M (4-bit) | 807 MB | 3.90 s | 5.52 s | 3/10 |
+
+
+
+Finding: 4-bit is about 38% smaller and faster, and factual Jeju answers stayed grounded in these tests, but abstention reliability dropped from 6/10 to 3/10, with garbled outputs appearing only at 4-bit. Abstention is imperfect at both settings; 8-bit failures mostly answered general knowledge correctly from memory. For safety-critical answers, this project ships the 8-bit model and reports the trade-off as measured. Scripts: src/compare\_quantization.py and src/test\_abstention.py.
+
+
+
 \## Setup
 
 ```cmd
@@ -95,8 +113,6 @@ python src\\build\_index.py
 python src\\rag\_chain.py
 
 streamlit run app.py
-
-
 
 
 
