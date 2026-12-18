@@ -1,14 +1,15 @@
 """Day 14: RAG chain — hybrid retrieval + local Llama 3.2 1B via Ollama.
 
 Route the query (hazard keywords -> hazard slice, else tourism slice),
-retrieve top chunks, build a grounded prompt, generate locally via the
-Ollama chat API. The model must answer only from context and abstain
-when the context has no answer. Timings printed for benchmarks.
+retrieve top chunks, compress the context with LLMLingua-2, generate
+locally via the Ollama chat API. The model must answer only from
+context and abstain when the context has no answer.
 """
 import time
 
 import requests
 
+from compressor import compress
 from hybrid_search import HybridSearch
 
 OLLAMA_CHAT_URL = "http://localhost:11434/api/chat"
@@ -31,8 +32,9 @@ def route(query):
 
 
 class EdgeTourRAG:
-    def __init__(self):
+    def __init__(self, use_compression=True):
         self.retriever = HybridSearch()
+        self.use_compression = use_compression
 
     def answer(self, query, top_n=3):
         where = route(query)
@@ -44,6 +46,12 @@ class EdgeTourRAG:
             f"[{i}] {doc.metadata['name']}: {doc.page_content}"
             for i, (doc, _) in enumerate(results, start=1)
         )
+
+        compression_ms = 0.0
+        if self.use_compression:
+            t0 = time.perf_counter()
+            context = compress(context, query)
+            compression_ms = (time.perf_counter() - t0) * 1000
 
         t0 = time.perf_counter()
         resp = requests.post(OLLAMA_CHAT_URL, json={
@@ -65,6 +73,7 @@ class EdgeTourRAG:
             "sources": [doc.metadata["name"] for doc, _ in results],
             "route": where["kind"],
             "retrieval_ms": retrieval_ms,
+            "compression_ms": compression_ms,
             "generation_s": generation_s,
             "prompt_tokens": data.get("prompt_eval_count"),
             "answer_tokens": data.get("eval_count"),
@@ -83,5 +92,6 @@ if __name__ == "__main__":
         print(f"\nQ: {q}  [route: {r['route']}]")
         print(f"A: {r['answer']}")
         print(f"sources: {r['sources']}")
-        print(f"retrieval {r['retrieval_ms']:.1f} ms | generation {r['generation_s']:.2f} s "
+        print(f"retrieval {r['retrieval_ms']:.1f} ms | compression {r['compression_ms']:.0f} ms "
+              f"| generation {r['generation_s']:.2f} s "
               f"| prompt {r['prompt_tokens']} tok | answer {r['answer_tokens']} tok")
