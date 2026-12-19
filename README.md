@@ -21,10 +21,12 @@ EdgeTour-RAG is an edge-native retrieval-augmented generation system for Jeju Is
 | Model size, 8-bit vs 4-bit | 1.3 GB vs 807 MB |
 | Total RAM, CPU only, no GPU | about 2.9 GB |
 | 50-question evaluation, manually judged | 27 correct, 9 partly, 14 wrong |
+| Retrieval quality, hybrid+filter (25 labelled questions) | Recall@3 1.00, MRR 1.000 |
+| Korean retrieval, multilingual embeddings | Recall@3 0.50 (was 0.00) |
 
 ## What it does
 
-- Tourism Q&A over 729 real Jeju places (OpenStreetMap + Wikipedia), 451 with Korean names
+- Tourism Q&A over 730 real Jeju places (OpenStreetMap + Wikipedia), 451 with Korean names
 - Civic-hazard routing over 10 synthetic safety alerts (typhoon, trail closure, ferry cancellation, flooding, fog, rockfall). Synthetic on purpose: safety systems are tested with simulated alerts that fire on cue
 - Safety questions are routed to the hazard slice before ranking, so a beach can never outrank a typhoon alert
 - Answers are grounded: the model may use only retrieved context, and must say "I don't have that information" when the context does not contain the answer
@@ -60,7 +62,7 @@ Retrieval latency, 10 queries x 20 repeats, warm-up excluded:
 | Semantic (Chroma) | 13.89 ms | 16.58 ms |
 | Hybrid (RRF) | 16.09 ms | 19.56 ms |
 
-One-time load (embedding model + index + BM25): 6.68 s. Corpus: 739 documents, 744 chunks, 384-dimension embeddings.
+One-time load (embedding model + index + BM25): 6.68 s. Corpus: 740 documents, 746 chunks, 384-dimension embeddings.
 
 Generation, 3 questions, medians, local CPU inference:
 
@@ -68,6 +70,29 @@ Generation, 3 questions, medians, local CPU inference:
 |---|---|---|
 | No compression | 5.49 s | 7.58 s |
 | LLMLingua-2 compressed | 2.21 s | 4.29 s |
+
+Retrieval quality, 25 labelled questions (15 tourism, 10 hazard), expected source in top 3 (Recall@3) and mean reciprocal rank (MRR), script in src/retrieval_quality.py:
+
+| Retriever | Recall@3 | MRR |
+|---|---|---|
+| Semantic only (Chroma) | 0.96 | 0.920 |
+| BM25 only | 1.00 | 0.973 |
+| Hybrid (weighted RRF) | 1.00 | 1.000 |
+| Hybrid + metadata filter (shipped) | 1.00 | 1.000 |
+
+BM25 is strong on named places, so the keyword list carries double weight in fusion. Semantic-only search once dropped the typhoon alert to rank 3 after an index rebuild (approximate HNSW search variance); the metadata filter pulled it back to rank 1. This test also exposed a dataset gap: Bijarim Forest was missing from the corpus, which explained a source miss in evaluation. It was added as a curated entry and the index rebuilt.
+
+Korean retrieval: with the original English-focused embeddings (all-MiniLM-L6-v2), semantic search scored Recall@3 0.00 on 10 Korean questions. Swapping to multilingual embeddings (paraphrase-multilingual-MiniLM-L12-v2, same 384 dimensions) raised Korean Recall@3 to 0.50 and MRR to 0.450, with all three Korean hazard questions ranking first (src/multilingual_embeddings.py). English retrieval stayed at Recall@3 1.00 after BM25-weighted fusion. The multilingual model is larger, about 471 MB, which is the measured cost of Korean support.
+
+Compression sweep, 14 questions, same retrieval and model, only the LLMLingua-2 rate changes (src/compression_sweep.py):
+
+| Rate | Median time to first token | Median total | Clean abstentions |
+|---|---|---|---|
+| No compression | 4.79 s | 5.91 s | 7/10 |
+| 0.7 (shipped) | 4.22 s | 5.47 s | 5/10 |
+| 0.5 | 3.76 s | 4.91 s | 5/10 |
+
+Stronger compression is faster, and factual demo answers stayed correct at every rate, but abstention did not improve with compression. The sample is small, so this is a signal, not proof. The system ships rate 0.7 as the balance point.
 
 Compression itself takes about 0.8 s per query and shrinks the context from about 730 to about 550 characters. Answers stayed correct with hazard details preserved (for example, trail closure reason and rainfall amount) in both settings.
 
@@ -90,6 +115,14 @@ Auto-checked source-hit after the router fix below: tourism 14/15, hazard 10/10,
 
 The first evaluation run found a safety bug: router keywords missed "advisory" and "safe", so strong-wind and flash-flood questions were routed to tourism and answered with false reassurance. Adding advisory/safe/safety and Korean hazard keywords fixed all three cases on re-evaluation (before: eval_results_v1.json, after: eval_results.json). Evaluation found the bug; measurement proved the fix.
 
+Error analysis from manual judging (27 correct, 9 partly, 14 wrong):
+
+- **Korean is the main weakness** (1 correct, 1 partly, 8 wrong of 10). Two causes, measured separately: Korean retrieval was 0.00 with English-focused embeddings, fixed to 0.50 with multilingual embeddings, and Korean generation at 1B is still weak and sometimes garbled.
+- **Abstention fails on memorized facts** (6 of 10 clean). Questions like the chemical symbol for water were answered correctly from model memory instead of abstaining. The answers were true, but they broke the grounding rule, which is the failure that matters for safety use.
+- **Detail hallucination with correct retrieval.** Some tourism answers named the right place but invented a detail, such as a wrong location. Source-hit is not the same as a faithful answer, which is why answers were judged by hand.
+- **Mixed tourism-plus-safety questions** (2 correct, 1 partly, 2 wrong) expose the keyword router: a question is sent to one slice only, so the other half can be missed or over-abstained.
+- **Dataset gaps look like retrieval failures.** Bijarim Forest was absent from the corpus; no retriever can find a document that does not exist. Evaluation found it, the corpus was fixed, and retrieval was re-measured.
+
 ## Setup
 
 ```cmd
@@ -108,15 +141,14 @@ streamlit run app.py
 ## Honest limitations
 
 - Hazard alerts are synthetic test fixtures, not a live feed
-- Embeddings are English-focused; Korean queries lean on the BM25 side, and Korean generation is weak and sometimes garbled (multilingual embeddings are future work)
+- Korean retrieval improved with multilingual embeddings (Recall@3 0.50), but Korean generation at 1B is still weak and sometimes garbled
 - A 1B model can over-abstain and under-abstain; chat-format prompting, a softer abstention rule and top-3 context reduce this, verified on the evaluation questions, but abstention is measured at 6/10, not solved
 - Generation takes seconds on CPU; this is the cost of fully local inference, and compression is measured against it
 - The router is keyword-based, so a question mixing tourism and safety is sent to one slice only; mixed questions sometimes over-abstain
 
 ## Future work
 
-- Multilingual embeddings comparison for Korean retrieval
 - Larger categorized evaluation with manual answer judging
-- Retrieval quality metrics (Recall@k) for semantic vs BM25 vs hybrid
-- Compression-rate sweep against answer faithfulness
-- Abstention improvement methods for 1B on-device models
+- Korean generation improvement for 1B on-device models
+- Abstention improvement methods, measured against quantization and compression trade-offs
+- Mixed-intent routing beyond single-slice keywords
