@@ -84,15 +84,15 @@ BM25 is strong on named places, so the keyword list carries double weight in fus
 
 Korean retrieval: with the original English-focused embeddings (all-MiniLM-L6-v2), semantic search scored Recall@3 0.00 on 10 Korean questions. Swapping to multilingual embeddings (paraphrase-multilingual-MiniLM-L12-v2, same 384 dimensions) raised Korean Recall@3 to 0.50 and MRR to 0.450, with all three Korean hazard questions ranking first (src/multilingual_embeddings.py). English retrieval stayed at Recall@3 1.00 after BM25-weighted fusion. The multilingual model is larger, about 471 MB, which is the measured cost of Korean support.
 
-Compression sweep, 14 questions, same retrieval and model, only the LLMLingua-2 rate changes (src/compression_sweep.py):
+Compression sweep, 13 unique questions (3 factual, 10 out-of-scope), same retrieval and model, only the LLMLingua-2 rate changes, run twice (src/compression_sweep.py):
 
-| Rate | Median time to first token | Median total | Clean abstentions |
-|---|---|---|---|
-| No compression | 4.79 s | 5.91 s | 7/10 |
-| 0.7 (shipped) | 4.22 s | 5.47 s | 5/10 |
-| 0.5 | 3.76 s | 4.91 s | 5/10 |
+| Rate | Median time to first token, run 1 / run 2 | Clean abstentions, run 1 / run 2 |
+|---|---|---|
+| No compression | 4.79 s / 10.49 s | 6/10 / 5/10 |
+| 0.7 (shipped) | 4.22 s / 7.94 s | 4/10 / 2/10 |
+| 0.5 | 3.76 s / 6.31 s | 4/10 / 5/10 |
 
-Stronger compression is faster, and factual demo answers stayed correct at every rate, but abstention did not improve with compression. The sample is small, so this is a signal, not proof. The system ships rate 0.7 as the balance point.
+The speed ordering is stable across runs: stronger compression is faster, and factual demo answers stayed correct at every rate. Absolute times and abstention counts vary run to run at this sample size, and abstention does not improve with compression. That instability is itself part of the reliability picture at 1B. The system ships rate 0.7 as the balance point.
 
 Compression itself takes about 0.8 s per query and shrinks the context from about 730 to about 550 characters. Answers stayed correct with hazard details preserved (for example, trail closure reason and rainfall amount) in both settings.
 

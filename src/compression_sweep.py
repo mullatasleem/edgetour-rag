@@ -1,9 +1,11 @@
-"""Compression sweep: no compression vs LLMLingua-2 rate 0.7 vs 0.5.
+"""Compression sweep, fixed counting (19 Dec 2026 correction).
 
-Same retrieval, same model, same prompt. Only the compression rate
-changes. Measures time to first token, total time, and clean
-abstentions on 10 out-of-scope questions, plus 4 factual demo
-questions printed for eyeball checking.
+Original sweep put "What is the capital of France?" in both the demo
+list and the abstention list, so it ran twice and its clean abstention
+was counted twice: reported 7/5/5 of 10 was really 6/4/4 unique.
+This version runs 3 factual demo questions + 10 abstention questions,
+13 unique questions, and counts each abstention question once.
+Same retrieval, model, prompt and rates as the original.
 """
 import json
 import statistics
@@ -22,7 +24,6 @@ DEMO_QUESTIONS = [
     "What is the best place to watch the sunrise in Jeju?",
     "Is the Hallasan trail closed?",
     "Is there a typhoon warning in Jeju?",
-    "What is the capital of France?",
 ]
 
 RATES = [None, 0.7, 0.5]  # None = no compression
@@ -67,33 +68,36 @@ def run_once(context, question):
 def main():
     hybrid = HybridSearch()
 
-    # Warm up model + compressor so first timings are not cold loads.
     warm_ctx = build_context(hybrid, DEMO_QUESTIONS[0])
     compress(warm_ctx, question=DEMO_QUESTIONS[0], rate=0.7)
     run_once(warm_ctx, DEMO_QUESTIONS[0])
 
-    questions = DEMO_QUESTIONS + ABSTENTION_QUESTIONS
-    contexts = {q: build_context(hybrid, q) for q in questions}
+    # Tagged, unique questions: ("demo", q) x3 + ("abstention", q) x10.
+    tagged = ([("demo", q) for q in DEMO_QUESTIONS]
+              + [("abstention", q) for q in ABSTENTION_QUESTIONS])
+    assert len({q for _, q in tagged}) == len(tagged), "duplicate question"
+    contexts = {q: build_context(hybrid, q) for _, q in tagged}
 
     for rate in RATES:
         label = "none" if rate is None else str(rate)
         ttfts, totals = [], []
         abstained = 0
         print(f"\n=== compression rate: {label} ===")
-        for q in questions:
+        for kind, q in tagged:
             ctx = contexts[q]
             if rate is not None:
                 ctx = compress(ctx, question=q, rate=rate)
             ttft, total, answer = run_once(ctx, q)
             ttfts.append(ttft)
             totals.append(total)
-            if q in ABSTENTION_QUESTIONS and ABSTAIN in answer:
+            if kind == "abstention" and ABSTAIN in answer:
                 abstained += 1
-            if q in DEMO_QUESTIONS:
+            if kind == "demo":
                 print(f"Q: {q}\nA: {answer[:160]}")
         print(f"rate {label}: median TTFT {statistics.median(ttfts):.2f}s, "
               f"median total {statistics.median(totals):.2f}s, "
-              f"clean abstentions {abstained}/10")
+              f"clean abstentions {abstained}/10 "
+              f"(13 unique questions)")
 
 
 if __name__ == "__main__":
