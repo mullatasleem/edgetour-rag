@@ -12,7 +12,7 @@ from sentence_transformers import SentenceTransformer
 
 from chunk import chunk_documents
 
-MODEL_NAME = "all-MiniLM-L6-v2"
+MODEL_NAME = "paraphrase-multilingual-MiniLM-L12-v2"
 OUT_DIR = Path(__file__).resolve().parent.parent / "data" / "embeddings"
 
 

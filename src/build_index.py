@@ -15,7 +15,7 @@ from chunk import chunk_documents
 
 CHROMA_DIR = Path(__file__).resolve().parent.parent / "chroma_db"
 COLLECTION_NAME = "edgetour"
-MODEL_NAME = "all-MiniLM-L6-v2"
+MODEL_NAME = "paraphrase-multilingual-MiniLM-L12-v2"
 
 
 class MiniLMEmbeddings(Embeddings):

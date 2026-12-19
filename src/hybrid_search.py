@@ -45,7 +45,7 @@ class HybridSearch:
         for rank, (doc, _) in enumerate(kw, start=1):
             key = (doc.metadata["id"], doc.page_content)
             entry = fused.setdefault(key, {"doc": doc, "score": 0.0})
-            entry["score"] += 1.0 / (self.rrf_k + rank)
+            entry["score"] += 2.0 / (self.rrf_k + rank)  # BM25 weighted double: exact names matter
 
         ranked = sorted(fused.values(), key=lambda x: x["score"], reverse=True)
         return [(x["doc"], x["score"]) for x in ranked[:top_n]]
