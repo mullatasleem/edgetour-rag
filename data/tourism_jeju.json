@@ -8758,5 +8758,17 @@
     "longitude": 126.53,
     "address": "Jeju Island, South Korea",
     "source": "curated"
+  },
+  {
+    "name": "Bijarim Forest",
+    "name_ko": "비자림",
+    "category": "tourism",
+    "subcategory": "attraction",
+    "description": "Bijarim Forest (Korean: 비자림) is a protected forest in Pyeongdae-ri, Gujwa-eup, Jeju City, on the northeast side of Jeju Island. It holds about 2,800 nutmeg yew trees (Torreya nucifera, called bija in Korean) that are 500 to 800 years old, growing over 448,758 square metres. It is designated Natural Monument No. 374 and is known as the largest single stand of nutmeg yew trees in the world. A flat trail of about 2.2 km covered in red volcanic scoria winds through the dense green forest.",
+    "latitude": 33.485,
+    "longitude": 126.8103,
+    "address": "55 Bijasup-gil, Gujwa-eup, Jeju City, Jeju Island, South Korea",
+    "source": "curated",
+    "id": "jeju-0730"
   }
 ]
