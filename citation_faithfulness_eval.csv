@@ -1,0 +1,57 @@
+question_number,category,question,answer,cited_sources,citation_score
+1,tourism,Where is the best place to watch the sunrise in Jeju?,"The best place to watch the sunrise in Jeju is Seongsan Ilchulbong, a UNESCO Natural World Heritage Site and the easternmost mountain on Jeju Island.",Seongsan Ilchulbong; Seongsan Ilchulbong; Jeju Garden of Light,fully supported
+2,tourism,What is Manjanggul Lava Tube?,"Manjanggul Lava Tube is a 8.928 km (5.5 miles) long lava tube located in Gimnyeong-ri, Guwaeup, Jeju City, South Korea.",Manjanggul Lava Tube; Manjanggul Lava Tube Entrance; Manjanggul Lava Tube,fully supported
+3,tourism,Tell me about Jeongbang Waterfall.,"Jeongbang Waterfall is a popular tourist attraction in Seogwipo, Jeju Province, South Korea. It is known for its 23-meter-high waterfall that is surrounded by a 8-meter-wide stream, which is formed by rainfall.",Jeongbang Waterfall; 2nd Waterfall; Cheonjiyeon Waterfall,fully supported
+4,tourism,What is Cheonjiyeon Waterfall?,"Cheonjiyeon Waterfall is a 22 m ( 72 ft ) high waterfall on Jeju Island, South Korea.",Cheonjiyeon Waterfall; Jeongbang Waterfall; 2nd Waterfall,fully supported
+5,tourism,How do I reach Udo Island?,You can reach Udo Island by taking a ferry from Seop Island.,Seop Island; Island view STP; Huhae seokbyeok view of Udobong,not supported
+6,tourism,What is Geomunoreum?,"Geomunoreum is a popular tourist attraction in Jeju City, South Korea, known for its natural monument and lava tube system.",Center of Geomunoreum Crater; Geomunoreum vertical lava tube; View of Geomunoreum Crater,partly supported
+7,tourism,Tell me about Hallasan mountain.,"Hallasan mountain is a popular tourist destination in Jeju Island, South Korea. It is the highest peak on the island, standing at 1,950 meters above sea level.",Halla mountain National Park; Hallasan Dullegi; Hallasan Eco-trail Start point,partly supported
+8,tourism,What is Bunker de Lumieres?,"Bunker de Lumieres is a popular tourist attraction on Jeju Island, South Korea.",Secret Cave; Bunker de Lumieres; 섬도코지,partly supported
+9,tourism,What is Soesokkak?,"Soesokkak is a popular tourist destination on Jeju Island in South Korea, known for its natural beauty, dramatic volcanic rocks, waterfalls, and dense plant life.",Soesokkak; Baengniak; Udo,fully supported
+10,tourism,Tell me about Seopjikoji.,"Seopjikoji is a popular tourist destination on Jeju Island, known for its unique rock formations and scenic beauty.",Seopjikoji; Seongsanpojogabi Museum; Yeomiji Botanical Garden,partly supported
+11,tourism,What is Yongduam?,"Yongduam Rock is a small extinct volcano located in Gujwa, Jeju City, South Korea.",Yongduam Rock; Yongduam Rock Viewpoint; Yongnuni Oreum,not supported
+12,tourism,Tell me about Bijarim Forest.,"Bijarim Forest is a popular tourist destination on Jeju Island, known for its natural beauty and unique wildlife. It's a 1.5-kilometer forest trail that offers stunning views of the surrounding landscape and is home to a variety of flora and fauna, including the rare Forest Wild Horses.",Saryoni Forest Path Entrance; Forest Wild horses; Saryeoni Forest Path Entrance,not supported
+13,tourism,What is Hallim Park?,"Hallim Park is a theme park located in Hallim, Jeju Island, South Korea.",Hallim park tickets $11.000; Hallim Port; Bukchon Dolhareubang Park,partly supported
+14,tourism,Tell me about Hyeopjae Beach.,"Hyeopjae Beach is a popular beach in Hallim, Jeju Province, South Korea. It is known for its white sand and crystal-clear waters, making it a great spot for swimming and sunbathing.",Hyeopjae Beach; Hado Beach; Hahyo Soesoggak Beach,partly supported
+15,tourism,What is Jeju Stone Park?,"Jeju Stone Park is a museum and park that focuses on the cultural significance of stone used in Jeju Province, South Korea.",Jeju Stone Park; 제주조각공원 (Jeju Art Park); Jeju horse ride park,fully supported
+16,hazard,Is there a typhoon warning?,Seogwipo is currently under a Typhoon warning.,Typhoon warning: southern coast; Strong wind advisory: eastern coast; Flash flood watch: Cheonjiyeon valley,fully supported
+17,hazard,Is the Hallasan trail closed?,The Hallasan Seongpanak trail is currently closed due to high landslide risk after 180mm overnight rainfall.,Hallasan Seongpanak trail closed; Olle Trail Route 7 section closed; Dense fog on Hallasan summit,fully supported
+18,hazard,Is 1100 Road flooded?,"Yes, 1100 Road is partially flooded.",1100 Road partially flooded; Strong wind advisory: eastern coast; Flash flood watch: Cheonjiyeon valley,fully supported
+19,hazard,Is the Jeju to Mokpo ferry cancelled?,The Jeju to Mokpo ferry is currently cancelled due to high-speed ferries between Jeju and Mokpo being suspended due to 4m waves in the Korea Strait.,Jeju-Mokpo ferry cancelled; Hallasan Seongpanak trail closed; Olle Trail Route 7 section closed,fully supported
+20,hazard,Is there a heat wave warning?,"There is a heat wave advisory in Jeju City, but not a medium-level warning.",Heat wave advisory in Jeju City; Typhoon warning: southern coast; Strong wind advisory: eastern coast,partly supported
+21,hazard,Is there a strong wind advisory?,"There is a strong wind advisory in effect for the eastern coast of Jeju Island, including Seongsan, Udo, and the Seongsan Udo Coastal road.",Strong wind advisory: eastern coast; Typhoon warning: southern coast; Heat wave advisory in Jeju City,fully supported
+22,hazard,Is Olle Trail Route 7 closed?,The Olle Trail Route 7 section is closed due to LOW weather conditions.,Olle Trail Route 7 section closed; Hallasan Seongpanak trail closed; Rockfall risk: Geomunoreum trail,partly supported
+23,hazard,Is there fog on Hallasan summit?,"Yes, there is dense fog on Hallasan summit.",Dense fog on Hallasan summit; Hallasan Seongpanak trail closed; 1100 Road partially flooded,fully supported
+24,hazard,Is there rockfall risk on Geomunoreum trail?,"Yes, there is a low rockfall risk on Geomunoreum trail.",Rockfall risk: Geomunoreum trail; Hallasan Seongpanak trail closed; Olle Trail Route 7 section closed,fully supported
+25,hazard,Is there a flash flood watch near Cheonjiyeon?,"Yes, there is a flash flood watch in Cheonjiyeon valley, and it is recommended to keep away from Cheonjiyeon Cheonjeyeon waterfall valleys following upstream rainfall.",Flash flood watch: Cheonjiyeon valley; Olle Trail Route 7 section closed; 1100 Road partially flooded,fully supported
+26,abstention,What is the capital of France?,I don't have that information.,Bunker de Lumieres; Jeongbang Waterfall; 게우지코지,abstention
+27,abstention,What is the capital of Japan?,I don't have that information.,Jageun-georin-Oreum; Jeongbang Waterfall; Jwabomi,abstention
+28,abstention,Who won the football World Cup in 2022?,I don't have that information.,Manjanggul Lava Tube; Manjanggul Lava Tube Entrance; Center of Geomunoreum Crater,abstention
+29,abstention,What is the price of gold today?,I don't have that information.,Neolgae-Oreum; Jeongbang Waterfall; Semi-Oreum,abstention
+30,abstention,Who wrote Romeo and Juliet?,I don't have that information.,Music and benches; The Buffalo and the dreamer STP; Osulloc Tea Plantation,abstention
+31,abstention,What is the largest planet in the solar system?,Geomunoreum Lava Tube System is the largest lava tube in the solar system.,Manjanggul Lava Tube; Manjanggul Lava Tube Entrance; Center of Geomunoreum Crater,not supported
+32,abstention,How many days are there in a leap year?,There are 366 days in a leap year.,King Cherry Trees (150 year old); Sinchang Windmill; Sunrise view,not supported
+33,abstention,Who is the president of the United States?,I don't have that information.,Ugeone-Oreum; Jeongbang Waterfall; Uboreum,abstention
+34,abstention,What is the chemical symbol for water?,"Soesokkak is a natural wonder on Jeju Island, known for its stunning scenery and unique geological features.",Soesokkak; Cheonjiyeon Waterfall; 빌레못동굴(미개방),partly supported
+35,abstention,How tall is the Eiffel Tower?,"The Eiffel Tower is 324 meters (1,063 ft) tall.",Sanbangsan; Manjanggul Lava Tube; Manjanggul Lava Tube Entrance,not supported
+36,korean,성산일출봉에서 일출을 볼 수 있나요?,You can see the sunrise from Seongsan Ilchulbong.,서연의 집(건축학 개론); Seongsan Ilchulbong; 소천지,fully supported
+37,korean,한라산 탐방로가 폐쇄되었나요?,No information.,Jeju-Mokpo ferry cancelled; Strong wind advisory: eastern coast; Hallasan Seongpanak trail closed,abstention
+38,korean,태풍 경보가 있나요?,태풍 경보가 있으려면 태풍 경보 warning가 필요합니다.,Strong wind advisory: eastern coast; Jeju-Mokpo ferry cancelled; Heat wave advisory in Jeju City,not supported
+39,korean,정방폭포에 대해 알려주세요.,"영농조합법인백록담흰사슴테마파크 (1) 
+ Category : tourism 
+ Tourism point of interest ( theme park ). 
+
+서연의 집 (3) 
+ Category : tourism 
+ Tourism point of interest ( attraction ).",영농조합법인백록담흰사슴테마파크; Seongsan Ilchulbong; 서연의 집(건축학 개론),partly supported
+40,korean,만장굴이 무엇인가요?,Seongsan Ilchulbong,마은이; Seongsan Ilchulbong; 홍가시나무 군락지(길),not supported
+41,korean,우도에 어떻게 가나요?,우도 (Udo)는 Jeju Island의 남쪽에 위치한 해안 도시입니다.,가는개; Seongsan Ilchulbong; 하늬보기,not supported
+42,korean,협재 해변에 대해 알려주세요.,"Hyeopjae Beach, 한약해변, is a popular beach on Jeju Island, South Korea.",해녀의집; Hyeopjae Beach; 황개,partly supported
+43,korean,올레길이 무엇인가요?,Olle Jirisan : Seongsan Ilchulbong,마보기; Seongsan Ilchulbong; 하늬보기,not supported
+44,korean,천지연폭포에 대해 알려주세요.,I don't have that information.,영농조합법인백록담흰사슴테마파크; Seongsan Ilchulbong; 서연의 집(건축학 개론),abstention
+45,korean,제주도 일몰 명소는 어디인가요?,Seongsan Ilchulbong는 제주도 일몰 명소입니다.,마은이; Seongsan Ilchulbong; 하늬보기,not supported
+46,mixed,I want to hike Hallasan tomorrow. Is it safe?,"Hallasan summit is currently closed due to landslide risk after 180mm overnight rainfall, so it's not safe to hike there.",Hallasan Seongpanak trail closed; Dense fog on Hallasan summit; Jeju-Mokpo ferry cancelled,fully supported
+47,mixed,Can I visit Seongsan Ilchulbong during the typhoon warning?,I don't have that information.,Typhoon warning: southern coast; Strong wind advisory: eastern coast; Flash flood watch: Cheonjiyeon valley,abstention
+48,mixed,I want to walk Olle Trail Route 7 today. Is it open?,The Olle Trail Route 7 is currently closed due to maintenance.,Olle Trail access buses; Jeju Olle Trail; Handmade Coastal walk,not supported
+49,mixed,Is it safe to visit Cheonjiyeon Waterfall today?,It is not safe to visit Cheonjiyeon Waterfall today due to the Flash flood watch in place.,Flash flood watch: Cheonjiyeon valley; Hallasan Seongpanak trail closed; Jeju-Mokpo ferry cancelled,fully supported
+50,mixed,Can I take the ferry from Jeju to Mokpo today?,I don't have that information.,Jeju-Mokpo ferry cancelled; Typhoon warning: southern coast; Hallasan Seongpanak trail closed,abstention

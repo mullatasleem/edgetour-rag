@@ -28,7 +28,7 @@ EdgeTour-RAG is an edge-native retrieval-augmented generation system for Jeju Is
 
 - Tourism Q&A over 730 real Jeju places (OpenStreetMap + Wikipedia), 451 with Korean names
 - Civic-hazard routing over 10 synthetic safety alerts (typhoon, trail closure, ferry cancellation, flooding, fog, rockfall). Synthetic on purpose: safety systems are tested with simulated alerts that fire on cue
-- Safety questions are routed to the hazard slice before ranking, so a beach can never outrank a typhoon alert
+- Safety questions are routed to the hazard slice before ranking, so hazard questions matching the router keywords search only the hazard collection
 - Answers are grounded: the model may use only retrieved context, and must say "I don't have that information" when the context does not contain the answer
 - Runs fully locally: Llama 3.2 1B through Ollama, no cloud generation, no API key
 - Streamlit chat app showing route, sources and timings under every answer
@@ -62,7 +62,7 @@ Retrieval latency, 10 queries x 20 repeats, warm-up excluded:
 | Semantic (Chroma) | 13.89 ms | 16.58 ms |
 | Hybrid (RRF) | 16.09 ms | 19.56 ms |
 
-One-time load (embedding model + index + BM25): 6.68 s. Corpus: 740 documents, 746 chunks, 384-dimension embeddings.
+One-time load (embedding model + index + BM25): 6.68 s. Corpus: 730 tourism places plus 10 synthetic hazard alerts make 740 documents, split into 746 chunks, 384-dimension embeddings.
 
 Generation, 3 questions, medians, local CPU inference:
 
@@ -113,7 +113,7 @@ Two more measured checks. Abstention scored 6/10 at both temperature 0.2 and tem
 
 Auto-checked source-hit after the router fix below: tourism 14/15, hazard 10/10, clean abstention 6/10. Manual judging of answer text (correct / partly / wrong): tourism 11/4/0, hazard 7/3/0, abstention 6/0/4, Korean 1/1/8, mixed 2/1/2. Overall 27 correct, 9 partly, 14 wrong. English tourism and hazard answers are strong; Korean generation is the weak spot (see limitations).
 
-Citation faithfulness, scored separately on 26 Dec 2026: of the 40 answers that cited a source (10 abstentions scored separately), 17 were fully supported by their cited source, 11 partly supported, and 12 not supported. Hazard answers are mostly fully supported because alerts are short and exact; partly-supported tourism answers come from thin one-line sources where the model fills gaps with generic claims.
+Citation faithfulness, scored separately on 26 Dec 2026: of the 40 answers that cited a source (10 abstentions scored separately), 17 were fully supported by their cited source, 11 partly supported, and 12 not supported. Hazard answers are mostly fully supported because alerts are short and exact; partly-supported tourism answers come from thin one-line sources where the model fills gaps with generic claims. Scoring method: each non-abstaining answer was judged manually against the text of its cited sources. Fully supported means every claim appears in a cited source; partly supported means the main claim is supported but a detail is invented or garbled; not supported means the main claim is absent from or contradicted by the cited sources. Individual judgments for all 50 questions are in `citation_faithfulness_eval.csv`.
 
 The first evaluation run found a safety bug: router keywords missed "advisory" and "safe", so strong-wind and flash-flood questions were routed to tourism and answered with false reassurance. Adding advisory/safe/safety and Korean hazard keywords fixed all three cases on re-evaluation (before: eval_results_v1.json, after: eval_results.json). Evaluation found the bug; measurement proved the fix.
 
