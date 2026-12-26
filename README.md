@@ -146,6 +146,7 @@ streamlit run app.py
 - Korean retrieval improved with multilingual embeddings (Recall@3 0.50), but Korean generation at 1B is still weak and sometimes garbled
 - A 1B model can over-abstain and under-abstain; chat-format prompting, a softer abstention rule and top-3 context reduce this, verified on the evaluation questions, but abstention is measured at 6/10, not solved
 - Generation takes seconds on CPU; this is the cost of fully local inference, and compression is measured against it
+- Citation faithfulness is limited: only 17 of 40 citing answers were fully supported by their cited source, so retrieval finding the right document does not guarantee a grounded answer
 - The router is keyword-based, so a question mixing tourism and safety is sent to one slice only; mixed questions sometimes over-abstain
 
 ## Future work
