@@ -113,6 +113,8 @@ Two more measured checks. Abstention scored 6/10 at both temperature 0.2 and tem
 
 Auto-checked source-hit after the router fix below: tourism 14/15, hazard 10/10, clean abstention 6/10. Manual judging of answer text (correct / partly / wrong): tourism 11/4/0, hazard 7/3/0, abstention 6/0/4, Korean 1/1/8, mixed 2/1/2. Overall 27 correct, 9 partly, 14 wrong. English tourism and hazard answers are strong; Korean generation is the weak spot (see limitations).
 
+Citation faithfulness, scored separately on 26 Dec 2026: of the 40 answers that cited a source (10 abstentions scored separately), 17 were fully supported by their cited source, 11 partly supported, and 12 not supported. Hazard answers are mostly fully supported because alerts are short and exact; partly-supported tourism answers come from thin one-line sources where the model fills gaps with generic claims.
+
 The first evaluation run found a safety bug: router keywords missed "advisory" and "safe", so strong-wind and flash-flood questions were routed to tourism and answered with false reassurance. Adding advisory/safe/safety and Korean hazard keywords fixed all three cases on re-evaluation (before: eval_results_v1.json, after: eval_results.json). Evaluation found the bug; measurement proved the fix.
 
 Error analysis from manual judging (27 correct, 9 partly, 14 wrong):
@@ -150,5 +152,5 @@ streamlit run app.py
 
 - Larger categorized evaluation with manual answer judging
 - Korean generation improvement for 1B on-device models
-- Abstention improvement methods, measured against quantization and compression trade-offs
+- Abstention improvement methods, measured against quantization and compression trade-offs. A first prompt experiment on 26 Dec 2026 is reported honestly: stricter abstention prompts reached 10/10 clean abstentions but refused real factual questions, while a minimal prompt change fell to 4/10, so no variant was shipped
 - Mixed-intent routing beyond single-slice keywords
